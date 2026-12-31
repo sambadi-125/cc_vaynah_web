@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Banner, EventCard, Features } from "@/components/Blocks";
 import Icon from "@/components/Icons";
-import { CloverRow, Flourish, HeroRibbon, SideBorder } from "@/components/Ornaments";
+import { Divider, Flourish, HeroRibbon, SideBorder } from "@/components/Ornaments";
 import { events } from "@/lib/data";
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
       </section>
       <div className="wrap">
         <Features />
-        <CloverRow />
+        <Divider />
         <div className="section-head">
           <h2><Flourish />Aankomende Evenementen</h2>
           <Link href="/activiteiten#kalender" className="more">Alle evenementen <Icon name="arrow" size={18} /></Link>

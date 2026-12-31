@@ -38,12 +38,52 @@ export function Flourish({ size = 62 }: { size?: number }) {
   );
 }
 
-/** Row of small clovers, a quiet divider. */
-export function CloverRow() {
+/* Second family, after Caucasian felt carpets: diamonds with ram's horns. */
+const diamond = (rx: number, ry: number) => `M${-rx} 0L0 ${-ry}L${rx} 0L0 ${ry}Z`;
+const ring = (rx: number, ry: number, t: number) => `${diamond(rx, ry)}M${-(rx - t)} 0L0 ${ry - t * (ry / rx)}L${rx - t} 0L0 ${-(ry - t * (ry / rx))}Z`;
+const FLIPS = ["1 1", "-1 1", "1 -1", "-1 -1"];
+
+/** Side horn: leaves the point of the diamond, sweeps out and curls back in. */
+const HORN = volute({ from: [18, 0], c1: [25, 0], c2: [27, -4], center: [32, -14], r: 11, start: 85, turns: 1.25, dir: -1, w: 6.4 });
+/** Small horn on the top and bottom points. */
+const CREST = volute({ from: [0, -17], c1: [0, -21], c2: [2, -23], center: [8, -24], r: 5.6, start: 180, turns: 1.05, dir: 1, w: 3.6 });
+
+function HornMotif({ x, scale }: { x: number; scale: number }) {
   return (
-    <svg className="clover-row" viewBox="0 0 220 20" fill="currentColor" aria-hidden="true">
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <path key={i} d={i === 3 ? STAR(8) : trefoil(0, 4, 6.5)} transform={`translate(${20 + i * 30} 10)`} />
+    <g transform={`translate(${x} ${MID}) scale(${scale})`} className="motif">
+      <path d={diamond(23, 19)} className="motif-gap" />
+      <path d={ring(23, 19, 4.6)} /><path d={diamond(9, 7.5)} />
+      {FLIPS.map((f) => <path key={f} d={HORN + CREST} transform={`scale(${f})`} />)}
+    </g>
+  );
+}
+
+/** Square emblem for the green banner: horns growing in four directions. */
+export function HornEmblem() {
+  const horn = volute({ from: [0, -20], c1: [0, -30], c2: [3, -34], center: [14, -39], r: 11, start: 180, turns: 1.3, dir: 1, w: 6 });
+  return (
+    <svg className="emblem" viewBox="-60 -60 120 120" fill="currentColor" aria-hidden="true">
+      <path d={ring(22, 22, 4.6)} /><path d={diamond(10, 10)} />
+      {[0, 90, 180, 270].map((r) => (
+        <g key={r} transform={`rotate(${r})`}>
+          <path d={horn} /><path d={horn} transform="scale(-1 1)" />
+          <path d={diamond(4, 5.5)} transform="translate(0 -52)" />
+          <path d={diamond(4.5, 4.5)} transform="rotate(45) translate(0 -27)" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Quiet divider: one diamond on a line that fades to both sides. */
+export function Divider() {
+  return (
+    <svg className="divider" viewBox="-160 -14 320 28" fill="currentColor" aria-hidden="true">
+      <path d={ring(13, 11, 3)} /><path d={diamond(4.5, 4)} />
+      {[1, -1].map((k) => (
+        <g key={k} transform={`scale(${k} 1)`}>
+          <path d={diamond(5, 4)} transform="translate(26 0)" /><path d="M38 -1.2L155 0L38 1.2Z" />
+        </g>
       ))}
     </svg>
   );
@@ -71,10 +111,10 @@ export function SideBorder() {
 }
 
 /**
- * Footer band, one continuous line in three parts:
- * 1. a straight stem carrying traditional paired scrolls, clovers and stars
- * 2. the stem starts to wave and becomes a vine with curls and leaves
- * 3. two more threads join, and the braid is dyed black, yellow and red
+ * Footer band, mirrored around the centre. Traditional horn motifs sit in the
+ * middle; on both sides the stem becomes a leafy vine and then a three-thread
+ * braid that is dyed black, yellow and red towards the page edges.
+ * Only the right half is drawn, starting at x = 0; the left half is a mirror.
  */
 const P = 96; // period of every part
 const MID = 42;
@@ -87,8 +127,8 @@ const ramp = (a: number, b: number, x: number) => {
 export function WovenBand() {
   return (
     <>
-      <Band id="wide" motifs={6} vine={5} braid={9} />
-      <Band id="narrow" motifs={3} vine={2} braid={5} />
+      <Band id="wide" motifs={3} vine={2} braid={3} />
+      <Band id="narrow" motifs={2} vine={1} braid={2.5} />
     </>
   );
 }
@@ -111,7 +151,7 @@ function Band({ id, motifs, vine, braid }: { id: string; motifs: number; vine: n
   };
 
   const step = P / 6; // exactly one crossing per cell
-  const cells = Array.from({ length: (N - motifs - vine + 1) * 6 }, (_, i) => {
+  const cells = Array.from({ length: (braid + 1) * 6 }, (_, i) => {
     const c = i + (motifs + vine - 1) * 6;
     const mid = (c + 0.5) * step;
     const order = threads
@@ -122,32 +162,24 @@ function Band({ id, motifs, vine, braid }: { id: string; motifs: number; vine: n
   const curls = Array.from({ length: vine * 2 - 2 }, (_, i) => ({ x: v0 + P * 0.75 + (i * P) / 2, up: i % 2 === 1 }));
 
   return (
-    <svg className={`woven ${id}`} viewBox={`0 0 ${W} 84`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className={`woven ${id}`} viewBox={`${-W} 0 ${2 * W} 84`} aria-hidden="true">
       <defs>
         {threads.map((t, k) => (
           <linearGradient key={t} id={`${id}-${t}`} gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
             {k > 0 && <stop offset={pct(b0 - P * 0.4)} className="dye-gold" stopOpacity="0" />}
             <stop offset={pct(b0)} className="dye-gold" />
-            <stop offset={pct(b0 + (W - b0) * 0.5)} className={`dye-${t}`} />
+            <stop offset={pct(b0 + (W - b0) * 0.36)} className={`dye-${t}`} />
           </linearGradient>
         ))}
         <linearGradient id={`${id}-gap`} gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
           <stop offset={pct(b0 - P * 0.4)} className="dye-paper" stopOpacity="0" /><stop offset={pct(b0)} className="dye-paper" />
         </linearGradient>
       </defs>
+      <g id={`${id}-half`}>
       <path d={path(0, 0, v0 - P / 2)} className="thread gold" />
       {Array.from({ length: (vine + 1) * 4 }, (_, i) => v0 - P / 2 + (i * P) / 4)
         .filter((x) => x < b0 - P)
         .map((x) => <path key={x} d={path(0, x - 0.4, x + P / 4 + 0.4)} className="thread gold" />)}
-      {Array.from({ length: motifs }, (_, i) => (
-        <g key={i} transform={`translate(${(i + 0.5) * P} ${MID})`} className="motif">
-          {["1 1", "-1 1", "1 -1", "-1 -1"].map((s) => <path key={s} d={PAIR} transform={`scale(${s})`} />)}
-          <path d={CLOVER} /><path d={CLOVER} transform="scale(1 -1)" />
-          <path d={STAR(9)} />
-          {i > 0 && <path d={trefoil(0, -3, 6.5)} transform={`translate(${-P / 2} 0)`} />}
-          {i > 0 && <path d={trefoil(0, -3, 6.5)} transform={`translate(${-P / 2} 0) scale(1 -1)`} />}
-        </g>
-      ))}
       {curls.map(({ x, up }) => (
         <g key={x} transform={`translate(${x} ${up ? MID - 6 : MID + 6}) rotate(${up ? 0 : 180})`} className="curl">
           <path d="M-22 7C-24 -17 15 -20 15 -1C15 11 -5 11 -5 0C-5 -6 4 -7 5 -1" />
@@ -166,6 +198,11 @@ function Band({ id, motifs, vine, braid }: { id: string; motifs: number; vine: n
             );
           })}
         </g>
+      ))}
+      </g>
+      <use href={`#${id}-half`} transform="scale(-1 1)" />
+      {Array.from({ length: motifs * 2 - 1 }, (_, i) => i - motifs + 1).map((i) => (
+        <HornMotif key={i} x={i * P} scale={i === 0 ? 1.14 : 0.86} />
       ))}
     </svg>
   );
