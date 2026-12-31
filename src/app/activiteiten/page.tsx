@@ -18,7 +18,7 @@ export default function Activities() {
   return (
     <>
       <section className="act-hero">
-        <Image src="/images/dance.jpg" alt="Abstracte weergave van traditionele dans: wervelende jurken in groen, crème en rood" width={1720} height={1016} sizes="(max-width: 800px) 100vw, 64vw" priority />
+        <Image src="/images/dance-threads.jpg" alt="Abstracte weergave van traditionele dans: wervelende jurken in groen, crème en rood" width={1720} height={1016} sizes="(max-width: 800px) 100vw, 64vw" priority />
         <div className="wrap">
           <Flourish />
           <h1>Activiteiten</h1>

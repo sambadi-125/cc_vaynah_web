@@ -1,19 +1,20 @@
 <!doctype html><!-- Generates the abstract dancer artwork. Open in a browser with #dance or #ev1 and save the canvas. -->
 <body style="margin:0;background:#000"><canvas></canvas><script>
-let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+let s=11;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
 const c=document.querySelector('canvas'),g=c.getContext('2d');
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgba=(k,a)=>`rgba(${k.map(v=>Math.max(0,Math.min(255,v|0)))},${a})`;
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-// One dancer: threads fall in from both sides, gather at the waist and open into a turning skirt.
-// Every thread fades out at both ends, so there is no body, only movement.
-function figure(o){const{x,y,h,col,hi,flare=.42,turn=1,reach=.5,rise=.34,n=3000,folds=8}=o,ph=rnd()*6,T=y-rise*h,B=y+h*1.04;
+// One dancer: threads gather at the waist and open into a turning skirt.
+// Above the waist the threads dissolve into a single veil: no body, no arms, only movement.
+function figure(o){const{x,y,h,col,hi,flare=.42,turn=1,rise=.34,n=3000,folds=8}=o,ph=rnd()*6,T=y-rise*h,B=y+h*1.04;
  for(let i=0;i<n;i++){const u=rnd()*2-1,th=u*Math.PI/2,fold=Math.sin(th*folds+ph+Math.sin(th*3+ph)*1.3),depth=Math.cos(th);
   const lum=.14+.55*(.35+.65*depth)*(.5+.5*fold)+rnd()*.3,k=lum<.5?mix([5,14,10],col,lum/.5):mix(col,hi,(lum-.5)/.5);
   const al=.07+rnd()*.24,gr=g.createLinearGradient(0,T,0,B),end=.86+.06*fold+rnd()*.16;
   gr.addColorStop(0,rgba(k,0));gr.addColorStop(.12,rgba(mix(k,hi,.35),al*.25));gr.addColorStop(.27,rgba(k,al));gr.addColorStop(.82,rgba(k,al));gr.addColorStop(1,rgba(k,0));
   g.beginPath();
-  if(rnd()<.42){const side=rnd()<.5+.22*turn?1:-1,r=reach*(.35+rnd()*.75),v=gs();
-   g.moveTo(x+side*r*h,y-rise*h*(.55+rnd()*.4));g.bezierCurveTo(x+side*r*h*.55,y-rise*h*(1.0+v*.25),x+Math.sin(th)*.035*h+side*.03*h+v*5,y-rise*h*.5,x+Math.sin(th)*.035*h,y)}
+  if(rnd()<.5){const v=gs(),l=.55+rnd()*.5,wx=x+Math.sin(th)*.035*h,o=Math.sin(th)*.03*h+v*.045*h*l; // one slim veil trailing to one side
+   g.moveTo(wx+turn*h*.40*l+o*.6,y-rise*h*(.98*l+.05)+o);
+   g.bezierCurveTo(wx+turn*h*.20*l,y-rise*h*(1.12*l)+o,wx-turn*h*.045+o*.3,y-rise*h*.55,wx,y)}
   else g.moveTo(x+Math.sin(th)*.035*h,y);
   for(let q=1;q<=24;q++){const t=end*q/24,w=(.035+flare*Math.pow(t,1.55))*h;
    const a=th+turn*.55*t*t*depth,sway=turn*h*(.10*Math.sin(t*3.4)-.05*t);
@@ -37,6 +38,6 @@ else{const W=2016,H=784;bg(W,H,'#33231a','#1a130d',[[1000,180,900,[210,140,75],.
  for(let i=0;i<24;i++){g.fillStyle=rgba([236,180,104],.03+rnd()*.06);g.beginPath();g.arc(rnd()*W,40+rnd()*260,14+rnd()*44,0,7);g.fill()}
  g.filter='blur(12px)';g.drawImage(c,0,0);g.filter='none';
  const f=[[1080,290,450,K,KH,1],[640,215,560,C,CH,1],[1420,250,520,C,CH,-1],[290,265,480,R,RH,-1],[1790,205,570,R,RH,1]];
- f.forEach(([x,y,h,col,hi,turn])=>{figure({x,y,h,col,hi,turn,flare:.5,reach:.62,rise:.42});hem(x,y+h*.86,h,h*.34)});}
+ f.forEach(([x,y,h,col,hi,turn])=>{figure({x,y,h,col,hi,turn,flare:.5,rise:.42});hem(x,y+h*.86,h,h*.34)});}
 document.title='done';
 </script>

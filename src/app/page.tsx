@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Banner, EventCard, Features } from "@/components/Blocks";
 import Icon from "@/components/Icons";
-import { Divider, Flourish, HeroRibbon, SideBorder } from "@/components/Ornaments";
+import { Divider, Flourish, HeroRibbon, SidePanel } from "@/components/Ornaments";
 import { events } from "@/lib/data";
 
 export default function Home() {
   return (
     <>
       <section className="hero">
-        <SideBorder />
+        <SidePanel />
         <Image className="hero-photo" src="/images/hero.webp" alt="Stenen Vaynah torens voor een besneeuwde berg" width={1456} height={1632} sizes="(max-width: 800px) 100vw, 50vw" priority />
         <HeroRibbon />
         <div className="hero-text">

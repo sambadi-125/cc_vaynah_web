@@ -73,7 +73,7 @@ img { max-width: 100%; }
 
 /* Home hero: same proportions as the mockup, so photo and ribbon always line up */
 .hero { position: relative; aspect-ratio: 836 / 424; }
-.hero .side-border { height: 84%; mask: none; }
+.side-panel { position: absolute; left: 1.5vw; top: 0; width: 6vw; height: 86%; color: #dcbf88; }
 .hero-photo { position: absolute; left: 56.22%; top: 0; width: 43.78%; height: 96.2%; mask: linear-gradient(90deg, transparent, #0002 8%, #0008 22%, #000c 34%, #000 50%); }
 .hero-ribbon { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-thread { fill: none; stroke: var(--gold); stroke-width: 1.7; }
@@ -167,7 +167,7 @@ small { color: #5d5a4a; } .brand small { color: inherit; }
   .header nav .btn { margin: 8px 0 0; }
 }
 @media (max-width: 800px) {
-  .side-border, .woven.wide { display: none; }
+  .side-border, .side-panel, .woven.wide { display: none; }
   .woven.narrow { display: block; height: auto; }
   .hero { aspect-ratio: auto; }
   .hero-text { width: auto; padding: 28px var(--edge) 0; }

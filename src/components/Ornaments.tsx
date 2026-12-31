@@ -110,6 +110,49 @@ export function SideBorder() {
   );
 }
 
+/** Framed panel on the left of the home page: lyre scrolls and crossed diamonds between two waving borders. */
+const LYRE =
+  volute({ from: [4, -13], c1: [11, -2], c2: [25.5, 6], center: [13.5, 21], r: 12, start: 0, turns: 1.45, dir: 1, w: 4.4 }) +
+  volute({ from: [4, -11], c1: [-1, -20], c2: [6.5, -20], center: [15, -27], r: 8.5, start: 180, turns: 1.3, dir: 1, w: 3.8 }) +
+  hook([22, -20], [25, -18], [28, -19], [28, -24], 3) + hook([24, 12], [27, 11], [29, 8], [28, 4], 3);
+const LYRE_AXIS = bar(0, -34, 0, 4, 2.4) + drop(0, -32, 0, -42, 2.6) + drop(0, 2, 0, 14, 2.6);
+const CROSS = volute({ from: [0, 0], c1: [8, -4], c2: [15, -10], center: [22, -7], r: 4.6, start: 250, turns: 0.9, dir: 1, w: 3 });
+const TILE = 240;
+
+export function SidePanel() {
+  let wave = "";
+  for (let i = 0; i <= 96; i++) wave += `${i ? "L" : "M"}${(4.5 * Math.sin((i / 16) * 2 * Math.PI)).toFixed(2)} ${(i * 2.5).toFixed(1)}`;
+  const knots = Array.from({ length: 12 }, (_, i) => 10 + i * 20);
+  const border = (
+    <>
+      <path d={wave} fill="none" stroke="currentColor" strokeWidth="3.4" />
+      {knots.map((y, i) => (
+        <path key={y} d={diamond(2.6, 4)} transform={`translate(${i % 2 ? 3.4 : -3.4} ${y})`} />
+      ))}
+    </>
+  );
+  const lyre = (<><path d={LYRE} /><path d={LYRE} transform="scale(-1 1)" /><path d={LYRE_AXIS} /></>);
+  return (
+    <svg className="side-panel" viewBox="0 0 88 1600" preserveAspectRatio="xMidYMin slice" fill="currentColor" aria-hidden="true">
+      <defs>
+        <pattern id="panel" width="88" height={TILE} patternUnits="userSpaceOnUse">
+          <g transform="translate(8 0)">{border}</g>
+          <g transform="translate(80 0) scale(-1 1)">{border}</g>
+          <g transform="translate(44 56)">{lyre}</g>
+          <g transform="translate(44 116)">
+            {FLIPS.map((f) => <path key={f} d={CROSS} transform={`scale(${f})`} />)}
+            <path d={ring(7, 5, 2)} transform="translate(0 -8)" /><path d={ring(7, 5, 2)} transform="translate(0 8)" />
+          </g>
+          <g transform="translate(44 176) scale(1 -1)">{lyre}</g>
+          <path d={ring(9, 6.5, 2.4)} transform="translate(44 231)" />
+          <path d={diamond(3, 2.4) } transform="translate(44 231)" />
+        </pattern>
+      </defs>
+      <rect width="88" height="1600" fill="url(#panel)" />
+    </svg>
+  );
+}
+
 /**
  * Footer band, mirrored around the centre. Traditional horn motifs sit in the
  * middle; on both sides the stem becomes a leafy vine and then a three-thread
