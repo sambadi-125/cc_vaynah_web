@@ -1,0 +1,42 @@
+<!doctype html><!-- Generates the abstract dancer artwork. Open in a browser with #dance or #ev1 and save the canvas. -->
+<body style="margin:0;background:#000"><canvas></canvas><script>
+let s=7;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};const gs=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+const c=document.querySelector('canvas'),g=c.getContext('2d');
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),rgba=(k,a)=>`rgba(${k.map(v=>Math.max(0,Math.min(255,v|0)))},${a})`;
+const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+// One dancer: threads fall in from both sides, gather at the waist and open into a turning skirt.
+// Every thread fades out at both ends, so there is no body, only movement.
+function figure(o){const{x,y,h,col,hi,flare=.42,turn=1,reach=.5,rise=.34,n=3000,folds=8}=o,ph=rnd()*6,T=y-rise*h,B=y+h*1.04;
+ for(let i=0;i<n;i++){const u=rnd()*2-1,th=u*Math.PI/2,fold=Math.sin(th*folds+ph+Math.sin(th*3+ph)*1.3),depth=Math.cos(th);
+  const lum=.14+.55*(.35+.65*depth)*(.5+.5*fold)+rnd()*.3,k=lum<.5?mix([5,14,10],col,lum/.5):mix(col,hi,(lum-.5)/.5);
+  const al=.07+rnd()*.24,gr=g.createLinearGradient(0,T,0,B),end=.86+.06*fold+rnd()*.16;
+  gr.addColorStop(0,rgba(k,0));gr.addColorStop(.12,rgba(mix(k,hi,.35),al*.25));gr.addColorStop(.27,rgba(k,al));gr.addColorStop(.82,rgba(k,al));gr.addColorStop(1,rgba(k,0));
+  g.beginPath();
+  if(rnd()<.42){const side=rnd()<.5+.22*turn?1:-1,r=reach*(.35+rnd()*.75),v=gs();
+   g.moveTo(x+side*r*h,y-rise*h*(.55+rnd()*.4));g.bezierCurveTo(x+side*r*h*.55,y-rise*h*(1.0+v*.25),x+Math.sin(th)*.035*h+side*.03*h+v*5,y-rise*h*.5,x+Math.sin(th)*.035*h,y)}
+  else g.moveTo(x+Math.sin(th)*.035*h,y);
+  for(let q=1;q<=24;q++){const t=end*q/24,w=(.035+flare*Math.pow(t,1.55))*h;
+   const a=th+turn*.55*t*t*depth,sway=turn*h*(.10*Math.sin(t*3.4)-.05*t);
+   g.lineTo(x+Math.sin(a)*w+sway,y+h*t*(1-.13*Math.sin(a)**2-turn*.10*Math.sin(a)*t))}
+  g.strokeStyle=gr;g.lineWidth=(.4+rnd()*1.5)*h/700;g.stroke()}}
+// sweeping threads: movement between the figures, never an arm
+function sweep(p,col,n,spread,al=.1){for(let i=0;i<n;i++){const u=gs(),v=gs();g.beginPath();g.moveTo(p[0]+v*spread*.2,p[1]+u*spread*.25);
+ g.bezierCurveTo(p[2]+v*spread*.5,p[3]+u*spread,p[4]+v*spread*.5,p[5]+u*spread*1.1,p[6]+v*spread*.4,p[7]+u*spread*.35);
+ g.strokeStyle=rgba(mix(col,[255,240,210],rnd()*.4),al*(.3+rnd()));g.lineWidth=.5+rnd()*1.3;g.stroke()}}
+function bg(W,H,a,b,glow){c.width=W;c.height=H;let l=g.createLinearGradient(0,0,0,H);l.addColorStop(0,a);l.addColorStop(1,b);g.fillStyle=l;g.fillRect(0,0,W,H);
+ for(const[x,y,r,k,al]of glow){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,rgba(k,al));q.addColorStop(1,rgba(k,0));g.fillStyle=q;g.fillRect(0,0,W,H)}}
+const G=[24,82,58],GH=[142,196,160],C=[214,194,160],CH=[255,247,228],R=[134,30,34],RH=[236,122,96],K=[52,50,46],KH=[206,164,84],AU=[214,164,72];
+function hem(x,y,h,w){for(let i=0;i<120;i++){g.fillStyle=rgba(AU,.15+rnd()*.5);g.beginPath();g.arc(x+gs()*w,y+gs()*h*.03,rnd()*2.4,0,7);g.fill()}}
+const id=location.hash.slice(1);
+if(id==='dance'){const W=1720,H=1016;bg(W,H,'#1b2a20','#0d2118',[[1150,150,800,[190,140,80],.42],[1500,260,500,[200,150,90],.3],[950,980,700,[90,70,45],.35]]);
+ for(let i=0;i<26;i++){g.fillStyle=rgba([226,176,104],.03+rnd()*.06);g.beginPath();g.arc(500+rnd()*1220,60+rnd()*300,14+rnd()*46,0,7);g.fill()}
+ for(let i=0;i<5;i++)figure({x:700+i*230,y:210,h:470,col:[74,64,44],hi:[176,140,88],n:260,turn:i%2?1:-1});g.filter='blur(16px)';g.drawImage(c,0,0);g.filter='none';
+ const f=[[520,330,600,G,GH,-1],[1010,290,690,G,GH,1],[1500,300,690,G,GH,-1],[765,300,680,C,CH,1],[1265,330,640,R,RH,-1],[1700,320,680,C,CH,1]];
+ f.forEach(([x,y,h,col,hi,turn])=>{figure({x,y,h,col,hi,turn,flare:.36});hem(x,y+h*.86,h,h*.26)});}
+else{const W=2016,H=784;bg(W,H,'#33231a','#1a130d',[[1000,180,900,[210,140,75],.45],[1700,300,500,[120,130,70],.25]]);
+ for(let i=0;i<24;i++){g.fillStyle=rgba([236,180,104],.03+rnd()*.06);g.beginPath();g.arc(rnd()*W,40+rnd()*260,14+rnd()*44,0,7);g.fill()}
+ g.filter='blur(12px)';g.drawImage(c,0,0);g.filter='none';
+ const f=[[1080,290,450,K,KH,1],[640,215,560,C,CH,1],[1420,250,520,C,CH,-1],[290,265,480,R,RH,-1],[1790,205,570,R,RH,1]];
+ f.forEach(([x,y,h,col,hi,turn])=>{figure({x,y,h,col,hi,turn,flare:.5,reach:.62,rise:.42});hem(x,y+h*.86,h,h*.34)});}
+document.title='done';
+</script>

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { EventItem } from "@/lib/data";
 import Icon, { type IconName } from "./Icons";
-import { Drape, Flourish, Rosette, SideBorder } from "./Ornaments";
+import { Drape, Flourish, Medallion, SideBorder } from "./Ornaments";
 
 export function EventCard({ e }: { e: EventItem }) {
   return (
@@ -45,10 +45,10 @@ export function Banner() {
     <section className="banner">
       <Image className="banner-art" src="/images/hero.webp" alt="" width={1456} height={1632} />
       <Drape />
-      <Rosette />
+      <Medallion />
       <div>
         <h2>Samen bouwen we aan een sterke en verbonden gemeenschap.</h2>
-        <p>Welkom bij Cultureel Centrum Vaynakh Turnhout.</p>
+        <p>Welkom bij Cultureel Centrum Vaynah Turnhout.</p>
       </div>
       <Link href="/contact" className="btn cream">Neem contact op <Icon name="arrow" /></Link>
     </section>
@@ -59,6 +59,7 @@ export function PageTitle({ title, tagline, children }: { title: string; tagline
   return (
     <section className="page-title">
       <SideBorder />
+      <Medallion className="mark" />
       <div className="wrap">
         <Flourish />
         <h1>{title}</h1>

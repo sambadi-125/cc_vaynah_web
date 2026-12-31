@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Word lid" };
 export default function Join() {
   return (
     <>
-      <PageTitle title="Word lid" tagline="Sluit je aan bij onze gemeenschap">Als lid help je mee om de Vaynakh cultuur levend te houden in Turnhout.</PageTitle>
+      <PageTitle title="Word lid" tagline="Sluit je aan bij onze gemeenschap">Als lid help je mee om de Vaynah cultuur levend te houden in Turnhout.</PageTitle>
       <div className="wrap split end">
         <div>
           <p className="meta"><Icon name="calendar" />Blijf op de hoogte van activiteiten</p>

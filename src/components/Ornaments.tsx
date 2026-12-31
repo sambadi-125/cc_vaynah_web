@@ -1,59 +1,68 @@
-/* All ornaments are vector, drawn from one motif: a running scroll with a leaf in each curl. */
+/* Vector ornaments drawn for this site: tapered scrolls, clovers, crescents and a star. */
+import { bar, crescent, drop, hook, STAR, trefoil, volute } from "@/lib/brush";
 
-const petal = "M0 -6C-9 -16 -8 -27 0 -38C8 -27 9 -16 0 -6Z";
-const curl = "M4 -10C16 -14 25 -22 20 -30C16 -35 9 -30 13 -25";
+/** Large upright motif. One quarter is drawn and mirrored. */
+const QUARTER = [
+  hook([0, -52], [8, -86], [58, -92], [50, -40], 7.5),
+  volute({ from: [0, -44], c1: [10, -60], c2: [20, -36], center: [33, -47], r: 11, start: 90, turns: 1.35, dir: -1, w: 5 }),
+  volute({ from: [42, 0], c1: [40, -3], c2: [36, -5], center: [27, -18], r: 13.5, start: 80, turns: 1.55, dir: 1, w: 5 }),
+  hook([0, -34], [3, -30], [15, -32], [18, -21], 6),
+].join("");
+const AXES = bar(0, -88, 0, 88, 4.4) + bar(-50, 0, 50, 0, 3.4);
+const TIP = crescent(0, -91, 11, 5) + drop(0, -86, 0, -106, 4.6);
+const SIDE_TIP = crescent(0, -47, 7, 3.4) + drop(0, -44, 0, -58, 3.2);
 
-/** Eight-fold gold rosette, used on the banner. */
-export function Rosette({ size = 96 }: { size?: number }) {
+export function Medallion({ className = "" }: { className?: string }) {
   return (
-    <svg className="rosette" width={size} height={size} viewBox="-50 -50 100 100" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-      {[0, 90, 180, 270].map((r) => (
-        <g key={r} transform={`rotate(${r})`}>
-          <path d={petal} /><path d="M0 -14V-26" />
-          <path d={curl} /><path d={curl} transform="scale(-1 1)" />
-          <path d="M-5 -41Q0 -44 0 -49Q0 -44 5 -41" />
-        </g>
-      ))}
-      <circle r="3.5" fill="currentColor" stroke="none" />
+    <svg className={`medallion ${className}`} viewBox="-62 -108 124 216" fill="currentColor" aria-hidden="true">
+      <path d={AXES} /><path d={STAR(12)} />
+      {["1 1", "-1 1", "1 -1", "-1 -1"].map((s) => <path key={s} d={QUARTER} transform={`scale(${s})`} />)}
+      <path d={TIP} /><path d={TIP} transform="scale(1 -1)" />
+      <path d={SIDE_TIP} transform="rotate(90)" /><path d={SIDE_TIP} transform="rotate(-90)" />
     </svg>
   );
 }
 
-/** Small wide flourish that sits beside headings. */
-export function Flourish({ size = 58 }: { size?: number }) {
+/** Paired scrolls with a clover: beside headings, and the repeat in the first part of the footer band. */
+const PAIR = volute({ from: [2, 0], c1: [8, -1], c2: [11, -8], center: [24, -15], r: 12.5, start: 180, turns: 1.5, dir: 1, w: 4.2 });
+const CLOVER = bar(0, 0, 0, -20, 2.6) + trefoil(0, -19, 7);
+
+export function Flourish({ size = 62 }: { size?: number }) {
   return (
-    <svg className="flourish" width={size} height={size * 0.62} viewBox="-50 -31 100 62" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M0 -4C-9 -12 -8 -20 0 -28C8 -20 9 -12 0 -4ZM0 4C-9 12 -8 20 0 28C8 20 9 12 0 4Z" />
-      {[1, -1].map((s) => (
-        <g key={s} transform={`scale(${s} 1)`}>
-          <path d="M5 0C14 -13 28 -13 46 0C28 13 14 13 5 0Z" /><path d="M16 0H29" />
-          <path d="M9 -10C15 -21 25 -20 23 -13M9 10C15 21 25 20 23 13" />
-        </g>
+    <svg className="flourish" width={size} height={size * 0.6} viewBox="-42 -38 84 50" fill="currentColor" aria-hidden="true">
+      <path d={PAIR} /><path d={PAIR} transform="scale(-1 1)" />
+      <path d={CLOVER} transform="translate(0 -4) scale(1.1)" />
+      <path d={bar(-38, 4, 38, 4, 2.6) + drop(-36, 4, -42, 4, 2.4) + drop(36, 4, 42, 4, 2.4)} />
+      <path d={STAR(5)} transform="translate(0 4)" />
+    </svg>
+  );
+}
+
+/** Row of small clovers, a quiet divider. */
+export function CloverRow() {
+  return (
+    <svg className="clover-row" viewBox="0 0 220 20" fill="currentColor" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+        <path key={i} d={i === 3 ? STAR(8) : trefoil(0, 4, 6.5)} transform={`translate(${20 + i * 30} 10)`} />
       ))}
     </svg>
   );
 }
 
-/** One period (80 x 40) of the running scroll. */
-function ScrollUnit() {
-  return (
-    <>
-      <path d="M0 20C10 4 30 4 40 20S70 36 80 20" />
-      <path d="M8 11C16 14 28 16 27 24C26 31 15 30 17 23" />
-      <path d="M48 29C56 26 68 24 67 16C66 9 55 10 57 17" />
-      <path d="M33 11C37 5 43 5 47 8C43 13 38 14 33 11ZM73 29C77 35 83 35 87 32C83 27 78 26 73 29ZM-7 29C-3 35 3 35 7 32C3 27 -2 26 -7 29Z" fill="currentColor" stroke="none" />
-    </>
-  );
-}
-
-/** Faded vertical border at the left page edge. */
+/** Vertical border at the left page edge: a waving stem with a clover in every bend. */
 export function SideBorder() {
+  let wave = "";
+  for (let i = 0; i <= 32; i++) wave += `${i ? "L" : "M"}${(20 + 12 * Math.sin((i / 32) * 2 * Math.PI)).toFixed(1)} ${(i * 2.5).toFixed(1)}`;
   return (
     <svg className="side-border" aria-hidden="true">
       <defs>
         <pattern id="side" width="40" height="80" patternUnits="userSpaceOnUse">
-          <g transform="translate(40 0) rotate(90)" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round"><ScrollUnit /></g>
-          <path d="M1 0V80M39 0V80" stroke="currentColor" strokeWidth="1.5" />
+          <path d={wave} fill="none" stroke="currentColor" strokeWidth="4" />
+          <g fill="currentColor">
+            <path d={trefoil(0, 0, 8)} transform="translate(20 20) rotate(-90)" />
+            <path d={trefoil(0, 0, 8)} transform="translate(20 60) rotate(90)" />
+            <path d="M20 -7L25 0L20 7L15 0ZM20 33L25 40L20 47L15 40ZM20 73L25 80L20 87L15 80Z" />
+          </g>
         </pattern>
       </defs>
       <rect width="40" height="100%" fill="url(#side)" />
@@ -61,76 +70,86 @@ export function SideBorder() {
   );
 }
 
-/** Large lace scroll for photo corners. */
-export function CornerLace() {
-  return (
-    <svg className="corner-lace" viewBox="0 0 200 200" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" aria-hidden="true">
-      <path d="M20 0C30 45 80 30 90 62S150 90 150 130S185 165 200 160" />
-      <path d="M60 0C52 26 84 34 92 14M110 0C104 40 150 40 146 12M200 60C160 50 150 100 184 104C204 104 200 80 186 84M200 128C176 122 168 148 188 152M100 66C128 74 140 50 122 44" />
-    </svg>
-  );
-}
-
 /**
- * Footer band. On the left it is a gold running scroll. Towards the middle the
- * curls die away, two more threads join the stem, and the three are braided and
- * gradually dyed black, yellow and red: the Belgian colours grow out of the
- * ornament instead of being pasted next to it.
+ * Footer band, one continuous line in three parts:
+ * 1. a straight stem carrying traditional paired scrolls, clovers and stars
+ * 2. the stem starts to wave and becomes a vine with curls and leaves
+ * 3. two more threads join, and the braid is dyed black, yellow and red
  */
-const P = 96; // period of scroll and braid
+const P = 96; // period of every part
+const MID = 42;
 const threads = ["black", "yellow", "red"] as const;
-
-function threadPath(k: number, from: number, to: number) {
-  let d = "";
-  for (let i = 0; i <= 10; i++) {
-    const x = from + ((to - from) * i) / 10;
-    const y = 30 + 15 * Math.sin((2 * Math.PI * x) / P + (k * 2 * Math.PI) / 3);
-    d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(2)}`;
-  }
-  return d;
-}
+const ramp = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
 
 export function WovenBand() {
   return (
     <>
-      <Band id="wide" periods={20} />
-      <Band id="narrow" periods={9} />
+      <Band id="wide" motifs={6} vine={5} braid={9} />
+      <Band id="narrow" motifs={3} vine={2} braid={5} />
     </>
   );
 }
 
-function Band({ id, periods: N }: { id: string; periods: number }) {
+function Band({ id, motifs, vine, braid }: { id: string; motifs: number; vine: number; braid: number }) {
+  const N = motifs + vine + braid;
   const W = P * N;
+  const v0 = motifs * P; // vine starts
+  const b0 = (motifs + vine) * P; // braid starts
+  const pct = (x: number) => (x / W).toFixed(4);
+
+  const path = (k: number, from: number, to: number) => {
+    let d = "";
+    for (let i = 0; i <= 10; i++) {
+      const x = from + ((to - from) * i) / 10;
+      const y = MID + 15 * ramp(v0 - P * 0.25, v0 + P * 0.5, x) * Math.sin((2 * Math.PI * x) / P + (k * 2 * Math.PI) / 3);
+      d += `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(2)}`;
+    }
+    return d;
+  };
+
   const step = P / 6; // exactly one crossing per cell
-  const cells = Array.from({ length: N * 6 }, (_, c) => {
+  const cells = Array.from({ length: (N - motifs - vine + 1) * 6 }, (_, i) => {
+    const c = i + (motifs + vine - 1) * 6;
     const mid = (c + 0.5) * step;
     const order = threads
       .map((name, k) => ({ name, k, slope: Math.cos((2 * Math.PI * mid) / P + (k * 2 * Math.PI) / 3) }))
       .sort((a, b) => (c % 2 ? a.slope - b.slope : b.slope - a.slope)); // alternate over and under
     return { mid, order };
   });
-  const curls = Array.from({ length: N * 2 }, (_, i) => {
-    const x = P / 4 + (i * P) / 2;
-    const scale = Math.min(1, Math.max(0, (0.43 - x / W) / 0.1));
-    return { x, scale, up: i % 2 === 0 };
-  }).filter((c) => c.scale > 0.15);
+  const curls = Array.from({ length: vine * 2 - 2 }, (_, i) => ({ x: v0 + P * 0.75 + (i * P) / 2, up: i % 2 === 1 }));
 
   return (
-    <svg className={`woven ${id}`} viewBox={`0 0 ${W} 60`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg className={`woven ${id}`} viewBox={`0 0 ${W} 84`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         {threads.map((t, k) => (
           <linearGradient key={t} id={`${id}-${t}`} gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
-            {k > 0 && <stop offset="0.39" className="dye-gold" stopOpacity="0" />}
-            <stop offset="0.45" className="dye-gold" />
-            <stop offset="0.72" className={`dye-${t}`} />
+            {k > 0 && <stop offset={pct(b0 - P * 0.4)} className="dye-gold" stopOpacity="0" />}
+            <stop offset={pct(b0)} className="dye-gold" />
+            <stop offset={pct(b0 + (W - b0) * 0.5)} className={`dye-${t}`} />
           </linearGradient>
         ))}
         <linearGradient id={`${id}-gap`} gradientUnits="userSpaceOnUse" x1="0" x2={W} y1="0" y2="0">
-          <stop offset="0.39" className="dye-paper" stopOpacity="0" /><stop offset="0.45" className="dye-paper" />
+          <stop offset={pct(b0 - P * 0.4)} className="dye-paper" stopOpacity="0" /><stop offset={pct(b0)} className="dye-paper" />
         </linearGradient>
       </defs>
-      {curls.map(({ x, scale, up }) => (
-        <g key={x} transform={`translate(${x} ${up ? 24 : 36}) rotate(${up ? 0 : 180}) scale(${scale.toFixed(2)})`} className="curl">
+      <path d={path(0, 0, v0 - P / 2)} className="thread gold" />
+      {Array.from({ length: (vine + 1) * 4 }, (_, i) => v0 - P / 2 + (i * P) / 4)
+        .filter((x) => x < b0 - P)
+        .map((x) => <path key={x} d={path(0, x - 0.4, x + P / 4 + 0.4)} className="thread gold" />)}
+      {Array.from({ length: motifs }, (_, i) => (
+        <g key={i} transform={`translate(${(i + 0.5) * P} ${MID})`} className="motif">
+          {["1 1", "-1 1", "1 -1", "-1 -1"].map((s) => <path key={s} d={PAIR} transform={`scale(${s})`} />)}
+          <path d={CLOVER} /><path d={CLOVER} transform="scale(1 -1)" />
+          <path d={STAR(9)} />
+          {i > 0 && <path d={trefoil(0, -3, 6.5)} transform={`translate(${-P / 2} 0)`} />}
+          {i > 0 && <path d={trefoil(0, -3, 6.5)} transform={`translate(${-P / 2} 0) scale(1 -1)`} />}
+        </g>
+      ))}
+      {curls.map(({ x, up }) => (
+        <g key={x} transform={`translate(${x} ${up ? MID - 6 : MID + 6}) rotate(${up ? 0 : 180})`} className="curl">
           <path d="M-22 7C-24 -17 15 -20 15 -1C15 11 -5 11 -5 0C-5 -6 4 -7 5 -1" />
           <path d="M16 -15C20 -21 27 -21 32 -17C27 -10 20 -10 16 -15Z" className="leaf" />
         </g>
@@ -138,7 +157,7 @@ function Band({ id, periods: N }: { id: string; periods: number }) {
       {cells.map(({ mid, order }) => (
         <g key={mid}>
           {order.map(({ name, k }) => {
-            const d = threadPath(k, mid - step / 2 - 0.4, mid + step / 2 + 0.4);
+            const d = path(k, mid - step / 2 - 0.4, mid + step / 2 + 0.4);
             return (
               <g key={name}>
                 <path d={d} className="thread-gap" stroke={`url(#${id}-gap)`} />

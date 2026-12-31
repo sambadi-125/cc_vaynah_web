@@ -21,7 +21,7 @@ img { max-width: 100%; }
 .tagline { font-style: italic; font-size: clamp(23px, 2.7vw, 44px); line-height: 1.25; color: #5b4313; }
 .tagline.gold, .page-title .tagline { color: var(--gold-text); }
 .lead { max-width: 31em; font-size: 1.06em; }
-.flourish, .rosette { color: var(--gold); flex: none; }
+.flourish, .medallion, .clover-row { color: var(--gold); flex: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 28px; border: 1.5px solid transparent; border-radius: 99px; font: 500 1em/1.2 var(--sans), sans-serif; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
 .btn.green { background: var(--green); color: #fff; }
@@ -52,12 +52,24 @@ img { max-width: 100%; }
 .f-black { fill: var(--be-black); } .f-yellow { fill: var(--be-yellow); } .f-red { fill: var(--be-red); }
 .dye-gold { stop-color: var(--gold); } .dye-paper { stop-color: var(--paper); }
 .dye-black { stop-color: var(--be-black); } .dye-yellow { stop-color: var(--be-yellow); } .dye-red { stop-color: var(--be-red); }
-.woven { display: block; width: 100%; height: 60px; }
-.woven path { fill: none; }
+.woven { display: block; width: 100%; height: 84px; }
+.thread, .thread-gap, .curl path { fill: none; }
+.thread.gold { stroke: var(--gold); } .motif { fill: var(--gold); }
 .woven.narrow { display: none; }
 .thread { stroke-width: 6; } .thread-gap { stroke-width: 10.5; }
 .curl path { stroke: var(--gold); stroke-width: 3.4; stroke-linecap: round; }
 .curl .leaf { fill: var(--gold); stroke: none; }
+
+.medallion { display: block; }
+.banner .medallion { height: 128px; width: auto; }
+.clover-row { display: block; width: 220px; margin: -14px auto 44px; }
+.mark { position: absolute; color: var(--sand); opacity: .55; }
+.page-title { overflow: hidden; }
+.page-title .mark { right: 9vw; top: 24px; height: calc(100% - 40px); width: auto; }
+.prose.with-mark { position: relative; max-width: none; min-height: 260px; }
+.with-mark p { max-width: 720px; }
+.with-mark h2 { display: flex; align-items: center; gap: 14px; }
+.with-mark .mark { right: 5vw; top: -10px; height: 260px; }
 
 /* Home hero: same proportions as the mockup, so photo and ribbon always line up */
 .hero { position: relative; aspect-ratio: 836 / 424; }
@@ -162,6 +174,8 @@ small { color: #5d5a4a; } .brand small { color: inherit; }
   .hero h1 { font-size: clamp(36px, 10.5vw, 64px); }
   .hero .tagline { margin: 12px 0; }
   .actions { margin-top: 24px; }
+  .prose.with-mark { min-height: 0; } .with-mark .mark { display: none; }
+  .page-title .mark { right: 12px; height: 150px; opacity: .4; }
   .hero { display: flex; flex-direction: column-reverse; }
   .hero-photo { position: static; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: bottom; mask: linear-gradient(transparent, #000 25%); }
   .hero-ribbon { inset: auto 0 0; height: 47vw; }
@@ -172,7 +186,7 @@ small { color: #5d5a4a; } .brand small { color: inherit; }
   .about-in, .page-title .wrap, .page-title + .wrap { padding-left: var(--edge); }
   .section-head { flex-wrap: wrap; }
   .banner { flex-wrap: wrap; padding: 28px 24px 28px 92px; }
-  .banner .rosette { width: 64px; height: 64px; }
+  .banner .medallion { height: 96px; }
   .banner .btn { margin-left: 0; }
   .drape { width: 72px; }
   .act-hero { padding: 62vw 0 110px; }

@@ -18,12 +18,12 @@ export default function Activities() {
   return (
     <>
       <section className="act-hero">
-        <Image src="/images/dance.jpg" alt="Dansers in traditionele klederdracht, hand in hand" width={1720} height={1016} sizes="(max-width: 800px) 100vw, 64vw" priority />
+        <Image src="/images/dance.jpg" alt="Abstracte weergave van traditionele dans: wervelende jurken in groen, crème en rood" width={1720} height={1016} sizes="(max-width: 800px) 100vw, 64vw" priority />
         <div className="wrap">
           <Flourish />
           <h1>Activiteiten</h1>
           <p className="tagline">Ontmoeten, leren en vieren</p>
-          <p className="lead">Van culturele avonden tot educatieve workshops — bij Vaynakh is er voor iedereen iets te beleven.</p>
+          <p className="lead">Van culturele avonden tot educatieve workshops — bij Vaynah is er voor iedereen iets te beleven.</p>
           <a href="#kalender" className="btn cream">Bekijk alle activiteiten <Icon name="arrow" /></a>
         </div>
       </section>

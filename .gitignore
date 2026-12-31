@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 .netlify
+
+# Reference only: stock preview, not licensed for publishing
+ornament.jpeg

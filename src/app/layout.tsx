@@ -8,8 +8,8 @@ const serif = Crimson_Text({ subsets: ["latin"], weight: ["400", "600"], style: 
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--sans" });
 
 export const metadata: Metadata = {
-  title: { default: "Cultureel Centrum Vaynakh Turnhout", template: "%s | Cultureel Centrum Vaynakh Turnhout" },
-  description: "Een ontmoetingsplek waar de Vaynakh cultuur, tradities en taal centraal staan, in het hart van Turnhout.",
+  title: { default: "Cultureel Centrum Vaynah Turnhout", template: "%s | Cultureel Centrum Vaynah Turnhout" },
+  description: "Een ontmoetingsplek waar de Vaynah cultuur, tradities en taal centraal staan, in het hart van Turnhout.",
   robots: { index: false },
 };
 
